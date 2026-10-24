@@ -15,7 +15,7 @@ While many collaborative editors exist, they lack robust developer tools out of 
 ## 📸 Preview / Demo
 - **Live Demo:** [https://codesync-clients.onrender.com](https://codesync-clients.onrender.com)
   - *Note: CodeFusion is hosted on a free Render instance. The backend spins down after inactivity and may take up to ~60 seconds to cold start.*
-- **Screenshot:** ![CodeFusion Demo](docs/demo.png) *(TODO: Upload docs/demo.png)*
+- A verified screenshot is not currently provided in this README.
 
 ## 🛠 Tech Stack
 - **Frontend:** React 18, Monaco Editor, Socket.IO Client, WebRTC
@@ -24,7 +24,7 @@ While many collaborative editors exist, they lack robust developer tools out of 
 - **CI/CD:** GitHub Actions (Linting & Testing), Docker Compose
 
 ## 🏗 Architecture & Code Execution Sequence
-Code execution requests follow a resilient fallback sequence to guarantee uptime even if the primary local engine crashes.
+Code execution requests follow a resilient fallback sequence to try alternative providers when the primary provider is unavailable; availability is not guaranteed.
 
 ```mermaid
 sequenceDiagram
@@ -110,8 +110,9 @@ Due to Judge0 requiring a privileged container (for `isolate` sandboxing feature
 - **Real-time Sync Strategy:** The editor currently broadcasts the full document utilizing a **Last-Write-Wins (LWW)** strategy. While highly performant for small files, it introduces a race-condition risk if two users type simultaneously on the exact same line, leading to occasional cursor jumps.
   - *Future Roadmap:* Integrate **Yjs** (CRDT) for conflict-free distributed editing.
 - **In-Memory State:** Room state and chat history are currently stored in memory (`Map` objects). The trade-off is that server restarts clear all active rooms. A future improvement would be backing this with Redis.
-- **WebRTC over SFU:** Voice chat uses a mesh P2P WebRTC topology. This keeps infrastructure costs to zero and works flawlessly for small teams (2-5 people), but would not scale to 50+ users in a single room.
+- **WebRTC over SFU:** Voice chat uses a mesh P2P WebRTC topology. This keeps infrastructure costs to zero and targets small groups; reliability and capacity require testing, but would not scale to 50+ users in a single room.
 
-## 👤 Author
-**Shashank**
-- GitHub: [@omkark2404](https://github.com/omkark2404)
+## Maintenance and attribution
+Current repository: [omkark2404/CodeFusion](https://github.com/omkark2404/CodeFusion).
+
+The previous README named **Shashank** as author. That historical attribution is retained here; the original authorship and current maintainer's individual contributions need clarification. Repository ownership does not establish sole original authorship. Preserve applicable third-party credits and describe personal contributions only where supported.
