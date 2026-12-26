@@ -46,8 +46,8 @@ function handleJoinRoom(io, socket, { roomId, username }) {
 
   socket.to(roomId).emit("user_joined", { socketId: socket.id, username, color });
 
-  const clients = Array.from(io.sockets.adapter.rooms.get(roomId) || []);
-  const users = clients
+  const clientIds = Array.from(io.sockets.adapter.rooms.get(roomId) || []);
+  const users = clientIds
     .filter((id) => id !== socket.id && socketMeta.has(id))
     .map((id) => ({
       socketId: id,
