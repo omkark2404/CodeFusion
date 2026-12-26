@@ -16,10 +16,10 @@ jobs:
       with:
         node-version: '20.x'
     - name: Install Client Dependencies
-      run: cd client && npm install
+      run: cd client && npm ci
     - name: Build Client
       run: cd client && npm run build
     - name: Install Server Dependencies
-      run: cd server && npm install
+      run: cd server && npm ci
     - name: Run Server Tests
       run: cd server && npm test
